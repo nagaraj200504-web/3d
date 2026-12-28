@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FITZONE FITNESS CLUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --bg-2: #070709;
+      --surface: #141418;
+      --surface-2: #1c1c22;
+      --surface-3: #24242c;
+      --border: #2a2a32;
+      --orange: #ff5a00;
+      --text: #f8fafc;
+      --muted: #a1a1aa;
+      --silver: #e2e4e9;
+      --dark: #0b0b0d;
+      --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    .eyebrow {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--orange);
+      line-height: 16px;
+    }
+    .display {
+      font-family: var(--display);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      border-radius: 8px;
+      padding: 16px 32px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--orange); color: var(--dark); }
+    .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-ghost { background: var(--surface-3); border-color: var(--border); color: var(--text); width: 100%; padding: 17px 25px; }
+    .btn-light { background: var(--silver); color: var(--dark); width: 100%; padding: 16px 24px; }
+    .btn-full { width: 100%; }
+    .icon { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      height: 80px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 0 24px; max-width: 1280px; margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 8px; background: var(--orange);
+      display: flex; align-items: center; justify-content: center; color: var(--dark);
+    }
+    .brand-mark .icon { width: 28px; height: 28px; stroke-width: 2.4; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: .7px; text-transform: uppercase; line-height: 28px; }
+    .brand-sub { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: .8px; text-transform: uppercase; color: var(--orange); line-height: 12px; }
+    .nav { display: flex; gap: 32px; }
+    .nav a {
+      font-weight: 700; font-size: 14px; letter-spacing: .7px; text-transform: uppercase; color: var(--muted);
+      transition: color .15s ease;
+    }
+    .nav a:hover { color: var(--text); }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-edit {
+      background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 9px 17px; font-weight: 700; font-size: 14px; letter-spacing: .7px;
+      display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase;
+    }
+    .btn-edit .icon { width: 16px; height: 16px; }
+    .btn-join {
+      background: var(--orange); color: var(--dark); border-radius: 8px; padding: 8px 24px;
+      font-weight: 700; font-size: 14px; letter-spacing: .7px; text-transform: uppercase;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      min-height: 505px;
+      display: flex; align-items: flex-end;
+    }
+    .hero-media {
+      position: absolute; inset: 0; opacity: .7;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 2px, transparent 2px 80px),
+        linear-gradient(135deg, #1c1c22 0%, #0f0f13 60%, #1a1a20 100%);
+      /* Replace with: background-image: url('your-hero.jpg'); background-size: cover; background-position: center; */
+    }
+    .hero-scrim-h {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, #0b0b0d 0%, rgba(11,11,13,.35) 50%, rgba(11,11,13,.9) 100%);
+    }
+    .hero-scrim-v {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, #0b0b0d 0%, rgba(11,11,13,.4) 50%, transparent 100%);
+    }
+    .hero-content { position: relative; padding: 112px 24px 113px; max-width: 720px; margin: 0 auto 0 max(24px, calc((100% - 1280px) / 2 + 24px)); display: flex; flex-direction: column; gap: 24px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 9999px; padding: 5px 17px;
+    }
+    .pill-dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--orange); }
+    .pill-text { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: .8px; text-transform: uppercase; color: var(--text); }
+    .hero h1 { font-size: 64px; letter-spacing: -.5px; color: var(--text); }
+    .hero p.lead { color: var(--muted); font-size: 16px; max-width: 761px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 8px; }
+    .hero-actions .btn { padding: 16px 32px; }
+    .hero-actions .btn-secondary { padding: 17px 33px; }
+
+    /* Gym timings */
+    .section { padding: 64px 0 65px; border-bottom: 1px solid var(--border); }
+    .section.alt { background: var(--bg-2); }
+    .timings-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 33px;
+    }
+    .timings-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center;
+    }
+    .timings-intro { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 8px; }
+    .timings-intro h2 { font-size: 48px; letter-spacing: -.25px; text-transform: uppercase; font-family: var(--display); font-weight: 700; line-height: 52px; }
+    .timings-intro p { color: var(--muted); font-size: 14px; line-height: 22px; }
+    .session-cards { grid-column: 6 / span 7; display: flex; gap: 16px; }
+    .session {
+      flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 25px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .session-head { display: flex; justify-content: space-between; align-items: center; }
+    .session-head .icon { color: var(--orange); }
+    .session-time { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 40px; text-transform: none; }
+
+    /* Trainers */
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+    .section-head .titles { display: flex; flex-direction: column; gap: 8px; }
+    .section-head h2 { font-size: 48px; letter-spacing: -.25px; color: var(--text); }
+    .section-head .note { max-width: 448px; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .trainers { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .trainer {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .trainer-photo {
+      aspect-ratio: 4 / 3; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .trainer-photo::after {
+      content: 'Trainer photo'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 12px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted);
+    }
+    /* Replace the ::after above with an <img> or set background-image: url('trainer-1.jpg') */
+    .trainer-body { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .trainer-name-block { display: flex; flex-direction: column; gap: 4px; }
+    .trainer-name { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 40px; text-transform: uppercase; }
+    .trainer-meta { display: flex; gap: 16px; border-top: 1px solid var(--border); padding-top: 17px; }
+    .trainer-meta > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .trainer-meta .label { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); line-height: 16px; }
+    .trainer-meta .value { font-weight: 600; font-size: 16px; letter-spacing: .1px; line-height: 24px; color: var(--text); }
+
+    /* Plans */
+    .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .plan {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 33px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .plan-top { display: flex; flex-direction: column; gap: 16px; }
+    .plan-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .plan-label .eyebrow.muted { color: var(--muted); }
+    .plan-name { display: flex; flex-direction: column; gap: 4px; }
+    .plan-name h3 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 32px; text-transform: uppercase; }
+    .plan-price {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 17px 0;
+      font-family: var(--display); font-weight: 700; font-size: 48px; line-height: 52px; letter-spacing: -.25px;
+    }
+    .plan .btn { margin-top: auto; }
+    .plan-featured { background: var(--surface-2); border: 2px solid var(--orange); padding: 34px; }
+    .plan-featured .plan-price { color: var(--orange); }
+    .badge {
+      display: inline-flex; align-items: center; padding: 4px 16px; border-radius: 9999px;
+      font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: .8px; text-transform: uppercase; line-height: 16px;
+    }
+    .badge-orange { background: var(--orange); color: var(--dark); }
+    .badge-silver { background: var(--silver); color: var(--dark); }
+    .plan-premium { background: #2e2e38; border: 2px solid var(--silver); padding: 34px; }
+    .plan-premium .eyebrow { color: var(--silver); }
+    .plan-premium .plan-price { color: var(--silver); border-color: #52525e; }
+    .plan-premium .btn-light { margin-top: auto; }
+
+    /* Enquiry */
+    .enquiry-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+    .contact { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 32px; }
+    .contact-head { display: flex; flex-direction: column; gap: 8px; }
+    .contact-head h2 { font-size: 48px; letter-spacing: -.25px; text-transform: uppercase; font-family: var(--display); font-weight: 700; line-height: 52px; }
+    .contact-list { border-top: 1px solid var(--border); padding-top: 25px; display: flex; flex-direction: column; gap: 24px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-item .icon { color: var(--orange); margin-top: 0; }
+    .contact-item .stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .contact-item .label { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); line-height: 16px; }
+    .contact-item .value { font-weight: 400; font-size: 16px; line-height: 26px; color: var(--text); }
+    .contact-item .value.big { font-weight: 700; font-size: 20px; line-height: 28px; }
+    .contact-item a.value.big:hover { color: var(--orange); }
+
+    .enquiry-card {
+      grid-column: 6 / span 7;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 33px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .enquiry-head { display: flex; flex-direction: column; gap: 4px; }
+    .enquiry-head h3 { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 40px; text-transform: uppercase; }
+    .enquiry-head p { color: var(--muted); font-size: 14px; line-height: 22px; }
+    .form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: flex; gap: 16px; }
+    .field { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-weight: 700; font-size: 14px; letter-spacing: .5px; line-height: 20px; }
+    .field input {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 11px 17px; color: var(--text); font-family: var(--body); font-size: 14px; width: 100%;
+      outline: none; transition: border-color .15s ease;
+    }
+    .field input::placeholder { color: var(--muted); }
+    .field input:focus { border-color: var(--orange); }
+    .field input:invalid:not(:placeholder-shown) { border-color: #ef4444; }
+    .submit-btn { margin-top: 8px; }
+    .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .form-status { font-size: 14px; min-height: 20px; color: var(--muted); }
+    .form-status.ok { color: #4ade80; }
+    .form-status.err { color: #f87171; }
+
+    /* Footer */
+    footer { background: var(--bg); border-top: 1px solid var(--border); padding: 33px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .footer-col { display: flex; flex-direction: column; gap: 4px; }
+    .footer-col .name { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 32px; text-transform: uppercase; letter-spacing: .25px; margin-bottom: 8px; }
+    .footer-col p { font-size: 14px; line-height: 22px; color: var(--text); }
+    .footer-col .muted { color: var(--muted); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); margin-top: 33px; padding: 25px 0 32px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: 14px; line-height: 22px; color: var(--muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .nav { gap: 20px; }
+      .hero h1 { font-size: 52px; }
+    }
+    @media (max-width: 960px) {
+      .topbar-inner { flex-wrap: wrap; height: auto; padding: 16px 24px; }
+      .nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; }
+      .hero-content { padding: 80px 24px; margin: 0; }
+      .hero h1 { font-size: 46px; }
+      .timings-intro, .session-cards, .contact, .enquiry-card { grid-column: 1 / -1; }
+      .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .enquiry-grid, .timings-grid { grid-template-columns: 1fr; }
+      .section-head h2, .timings-intro h2, .contact-head h2 { font-size: 40px; line-height: 44px; }
+    }
+    @media (max-width: 720px) {
+      .trainers { grid-template-columns: 1fr; }
+      .plans { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .session-cards { flex-direction: column; }
+      .form-row { flex-direction: column; }
+      .hero h1 { font-size: 38px; }
+      .hero-actions .btn { width: 100%; }
+      .nav { flex-wrap: wrap; justify-content: center; }
+      .top-actions { width: 100%; justify-content: flex-end; }
+      .btn-edit { display: none; }
+      .section-head h2 { font-size: 34px; }
+      .trainer-name { font-size: 30px; }
+      .plan-price { font-size: 40px; }
+    }
+    @media (max-width: 480px) {
+      .wrap, .topbar-inner { padding-left: 16px; padding-right: 16px; }
+      .hero-content { padding-left: 16px; padding-right: 16px; }
+      .timings-card, .enquiry-card, .plan { padding: 24px; }
+      .session-time { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="FITZONE Fitness Club home">
+        <span class="brand-mark">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">FITZONE</span>
+          <span class="brand-sub">Fitness Club</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#timings">Timings</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#memberships">Memberships</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn-edit" href="#trainers">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          Edit Info
+        </a>
+        <a class="btn-join" href="#enquiry">Join Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-media" role="img" aria-label="FITZONE strength and conditioning floor"></div>
+      <div class="hero-scrim-h"></div>
+      <div class="hero-scrim-v"></div>
+      <div class="hero-content">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span class="pill-text">Velagoundampatti • Namakkal</span>
+        </div>
+        <h1 class="display">FITZONE FITNESS CLUB</h1>
+        <p class="lead">Train with discipline in a dedicated strength and conditioning environment. Structured morning and evening sessions built for consistent results.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#memberships">
+            View Memberships
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#timings">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Gym Timings
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gym Timings -->
+    <section class="section alt" id="timings" aria-labelledby="timings-title">
+      <div class="wrap">
+        <div class="timings-card">
+          <div class="timings-grid">
+            <div class="timings-intro">
+              <span class="eyebrow">Opening Hours</span>
+              <h2 id="timings-title">Gym Timings</h2>
+              <p>Dedicated morning and evening training windows open daily for members at FITZONE FITNESS CLUB.</p>
+            </div>
+            <div class="session-cards">
+              <div class="session">
+                <div class="session-head">
+                  <span class="eyebrow">Morning Session</span>
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </div>
+                <div class="session-time">5:00 AM – 9:00 AM</div>
+              </div>
+              <div class="session">
+                <div class="session-head">
+                  <span class="eyebrow">Evening Session</span>
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </div>
+                <div class="session-time">4:00 PM – 8:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trainers -->
+    <section class="section" id="trainers" aria-labelledby="trainers-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="titles">
+            <span class="eyebrow">Coaching Team</span>
+            <h2 id="trainers-title" class="display">Our Trainers</h2>
+          </div>
+          <p class="note">Two dedicated trainers. Use Edit Info in the top bar to upload photographs and update names, expertise, and experience.</p>
+        </div>
+        <div class="trainers">
+          <article class="trainer">
+            <div class="trainer-photo" role="img" aria-label="Trainer 01 photograph"></div>
+            <div class="trainer-body">
+              <div class="trainer-name-block">
+                <span class="eyebrow">Trainer 01</span>
+                <h3 class="trainer-name">Ramkumar</h3>
+              </div>
+              <div class="trainer-meta">
+                <div>
+                  <span class="label">Fitness Expertise</span>
+                  <span class="value">Add Fitness Expertise</span>
+                </div>
+                <div>
+                  <span class="label">Experience</span>
+                  <span class="value">Add Experience</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="trainer">
+            <div class="trainer-photo" role="img" aria-label="Trainer 02 photograph"></div>
+            <div class="trainer-body">
+              <div class="trainer-name-block">
+                <span class="eyebrow">Trainer 02</span>
+                <h3 class="trainer-name">Shadi</h3>
+              </div>
+              <div class="trainer-meta">
+                <div>
+                  <span class="label">Fitness Expertise</span>
+                  <span class="value">Add Fitness Expertise</span>
+                </div>
+                <div>
+                  <span class="label">Experience</span>
+                  <span class="value">Add Experience</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Plans -->
+    <section class="section alt" id="memberships" aria-labelledby="plans-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="titles">
+            <span class="eyebrow">Transparent Pricing</span>
+            <h2 id="plans-title" class="display">Membership Plans</h2>
+          </div>
+          <p class="note">Select a membership duration below and click JOIN NOW to submit your enquiry directly.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <div class="plan-top">
+              <div class="plan-label"><span class="eyebrow muted">1 Month</span></div>
+              <div class="plan-name"><h3>Monthly Membership</h3></div>
+            </div>
+            <div class="plan-price">₹1,500</div>
+            <a class="btn btn-ghost" href="#enquiry">Join Now</a>
+          </article>
+
+          <article class="plan">
+            <div class="plan-top">
+              <div class="plan-label"><span class="eyebrow muted">2 Months</span></div>
+              <div class="plan-name"><h3>Two Month Membership</h3></div>
+            </div>
+            <div class="plan-price">₹2,000</div>
+            <a class="btn btn-ghost" href="#enquiry">Join Now</a>
+          </article>
+
+          <article class="plan">
+            <div class="plan-top">
+              <div class="plan-label"><span class="eyebrow muted">4 Months</span></div>
+              <div class="plan-name"><h3>Four Month Membership</h3></div>
+            </div>
+            <div class="plan-price">₹3,500</div>
+            <a class="btn btn-ghost" href="#enquiry">Join Now</a>
+          </article>
+
+          <article class="plan">
+            <div class="plan-top">
+              <div class="plan-label"><span class="eyebrow muted">9 Months</span></div>
+              <div class="plan-name"><h3>Nine Month Membership</h3></div>
+            </div>
+            <div class="plan-price">₹8,000</div>
+            <a class="btn btn-ghost" href="#enquiry">Join Now</a>
+          </article>
+
+          <article class="plan plan-featured">
+            <div class="plan-top">
+              <div class="plan-label">
+                <span class="eyebrow">1 Year</span>
+                <span class="badge badge-orange">Recommended</span>
+              </div>
+              <div class="plan-name"><h3>Annual Membership</h3></div>
+            </div>
+            <div class="plan-price">₹9,000</div>
+            <a class="btn btn-primary" href="#enquiry">Join Now</a>
+          </article>
+
+          <article class="plan plan-premium">
+            <div class="plan-top">
+              <div class="plan-label">
+                <span class="eyebrow">Lifetime</span>
+                <span class="badge badge-silver">Lifetime Elite</span>
+              </div>
+              <div class="plan-name"><h3>Lifetime Membership</h3></div>
+            </div>
+            <div class="plan-price">₹25,000</div>
+            <a class="btn btn-light" href="#enquiry">Join Now</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enquiry Form & Contact -->
+    <section class="section alt" id="contact" aria-labelledby="contact-title" style="border-bottom:none">
+      <div class="wrap">
+        <div class="enquiry-grid">
+
+          <div class="contact">
+            <div class="contact-head">
+              <span class="eyebrow">Contact Information</span>
+              <h2 id="contact-title">FITZONE FITNESS CLUB</h2>
+            </div>
+            <div class="contact-list">
+              <div class="contact-item">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="stack">
+                  <span class="label">Address</span>
+                  <span class="value">Velagoundampatti, Namakkal, Tamil Nadu, India.</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+                <div class="stack">
+                  <span class="label">Phone</span>
+                  <a class="value big" href="tel:9363546792">9363546792</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <div class="stack">
+                  <span class="label">Email</span>
+                  <a class="value big" href="mailto:fitzone01@gmail.com">fitzone01@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <div class="stack">
+                  <span class="label">Opening Hours</span>
+                  <span class="value">Morning: 5:00 AM – 9:00 AM</span>
+                  <span class="value">Evening: 4:00 PM – 8:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="enquiry-card" id="enquiry">
+            <div class="enquiry-head">
+              <span class="eyebrow">Membership Enquiry</span>
+              <h3>Start Your Membership</h3>
+              <p>Choose your preferred plan and leave your contact details. Our team will reach out to complete your registration.</p>
+            </div>
+
+            <form class="form" id="enquiryForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Full Name</label>
+                  <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="phone">Phone Number</label>
+                  <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" inputmode="tel" autocomplete="tel" pattern="[0-9]{10}" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="email">Email Address</label>
+                  <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full submit-btn" id="submitBtn">Submit Enquiry</button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="name">FITZONE FITNESS CLUB</div>
+          <p class="muted">Velagoundampatti, Namakkal, Tamil Nadu, India.</p>
+        </div>
+        <div class="footer-col">
+          <span class="eyebrow">Opening Hours</span>
+          <p>Morning: 5:00 AM – 9:00 AM</p>
+          <p>Evening: 4:00 PM – 8:00 PM</p>
+        </div>
+        <div class="footer-col">
+          <span class="eyebrow">Direct Contact</span>
+          <p>Phone: 9363546792</p>
+          <p>Email: fitzone01@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 FITZONE FITNESS CLUB. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#timings">Timings</a>
+          <a href="#trainers">Trainers</a>
+          <a href="#memberships">Plans</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Google Apps Script web app URL (deployed Code.gs)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwvZXQkrExOOogYUN8MLEAwuDdPvpkCdUv3CKP0WrrOT3EzVhYlNme3lmpBCSWR_yM0/exec';
+
+    const form = document.getElementById('enquiryForm');
+    const statusEl = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const email = form.email.value.trim();
+
+      statusEl.className = 'form-status';
+      if (!name || !phone || !email) {
+        statusEl.textContent = 'Please fill in all three fields.';
+        statusEl.classList.add('err');
+        return;
+      }
+      if (!/^[0-9]{10}$/.test(phone)) {
+        statusEl.textContent = 'Please enter a valid 10-digit mobile number.';
+        statusEl.classList.add('err');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        statusEl.textContent = 'Please enter a valid email address.';
+        statusEl.classList.add('err');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      try {
+        // Apps Script redirects responses, so the browser cannot read the reply
+        // cross-origin. no-cors still delivers the POST to doPost(e).
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ name, phone, email }).toString()
+        });
+
+        form.reset();
+        statusEl.textContent = 'Thank you! Our team will reach out to complete your registration.';
+        statusEl.classList.add('ok');
+      } catch (error) {
+        statusEl.textContent = 'Something went wrong. Please try again or call 9363546792.';
+        statusEl.classList.add('err');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Enquiry';
+      }
+    });
+  </script>
+</body>
+</html>
